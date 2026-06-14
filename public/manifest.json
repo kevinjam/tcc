@@ -1,0 +1,10 @@
+{
+  "name": "TCC Radio",
+  "short_name": "TCC Radio",
+  "description": "Voice of the Gospel — Apostolic Christian radio streaming 24/7 from Kampala",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1321",
+  "theme_color": "#0f1321",
+  "orientation": "portrait-primary"
+}

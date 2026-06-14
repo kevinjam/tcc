@@ -1,0 +1,6 @@
+{
+  "name": "TCC Radio",
+  "description": "Voice of the Gospel - Online Christian radio station with live streaming, show schedules, audio sermons, and and gospel music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

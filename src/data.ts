@@ -13,9 +13,9 @@ export const LIVE_STREAM_URL = "https://stream.radiojar.com/3xdv7d8gmbpwv";
 
 export const BROADCAST_DETAILS = {
   location: "Rubaga Road, Kampala, Uganda",
-  email: "info@radiotcc.org",
-  phone: "+256 700 123 456",
-  website: "www.radiotcc.org"
+  email: "echurchtcc@gmail.com",
+  phone: "+256 752 955 255",
+  website: "www.trinitychristianchurch.org.ug"
 };
 
 export const RECENTLY_PLAYED: Track[] = [

@@ -97,7 +97,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
   const copyAppUrl = () => {
     navigator.clipboard.writeText(window.location.href);
-    onShowToast("TCC Radio station URL copied! Share the gospel message.");
+    onShowToast("Radio TCC station URL copied! Share the gospel message.");
     setShowShareModal(false);
   };
 
@@ -128,7 +128,7 @@ export const Layout: React.FC<LayoutProps> = ({
           </div>
           <div>
             <h1 className="text-xl font-bold text-primary tracking-tight font-headline-md leading-none">
-              TCC Radio
+              Radio TCC
             </h1>
             <p className="text-[11px] text-on-surface-variant font-medium mt-1 uppercase tracking-wider">
               Voice of the Gospel
@@ -199,11 +199,11 @@ export const Layout: React.FC<LayoutProps> = ({
             </p>
             <div className="space-y-1.5">
               <button
-                onClick={() => onShowToast("Opening TCC Radio on your device...")}
+                onClick={() => onShowToast("Opening Radio TCC on your device...")}
                 className="w-full glass py-2 rounded-xl flex items-center px-4 gap-2.5 text-xs text-on-surface-variant hover:text-white hover:bg-white/5 transition-all cursor-pointer"
               >
                 <span className="w-4.5 h-4.5 bg-primary/20 rounded flex items-center justify-center text-[9px] font-bold text-primary">T</span>
-                <span>TCC Radio App</span>
+                <span>Radio TCC App</span>
               </button>
               <button
                 onClick={() => onShowToast("Opening TuneIn broadcasting index page...")}
@@ -216,7 +216,7 @@ export const Layout: React.FC<LayoutProps> = ({
           </div>
 
           <p className="text-[9px] text-text-muted tracking-wide text-center">
-            &copy; 2026 TCC Radio Broadcaster.
+            &copy; 2026 Radio TCC Broadcaster.
           </p>
         </div>
       </aside>
@@ -232,7 +232,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 <img alt="TCC Logo" className="w-full h-full object-cover" src={IMAGES.logo} />
               </div>
               <div className="min-w-0">
-                <h1 className="text-base font-bold text-primary leading-tight truncate">TCC Radio</h1>
+                <h1 className="text-base font-bold text-primary leading-tight truncate">Radio TCC</h1>
                 <div className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 bg-status-live rounded-full pulse-live flex-shrink-0" />
                   <span className="text-[10px] font-bold text-status-live uppercase tracking-wider">Live</span>
@@ -503,7 +503,7 @@ export const Layout: React.FC<LayoutProps> = ({
           {/* Pop out action */}
           <button
             onClick={() => {
-              onShowToast("Opening TCC Radio in a new window...");
+              onShowToast("Opening Radio TCC in a new window...");
               window.open(window.location.origin, "_blank");
             }}
             className="glass px-3 py-1.5 rounded-lg flex items-center gap-1 text-on-surface-variant hover:text-white hover:bg-white/5 transition-all text-[10px] font-bold uppercase tracking-wider cursor-pointer font-sans"
@@ -529,7 +529,7 @@ export const Layout: React.FC<LayoutProps> = ({
             <div className="space-y-1">
               <h3 className="text-lg font-bold text-primary">Share the Word</h3>
               <p className="text-xs text-on-surface-variant font-body-md leading-relaxed">
-                Connect your family, friends, and co-workers to the live Apostolic ministries on TCC Radio. Let's stand together in saving faith.
+                Connect your family, friends, and co-workers to the live Apostolic ministries on Radio TCC. Let's stand together in saving faith.
               </p>
             </div>
 
@@ -569,7 +569,7 @@ export const Layout: React.FC<LayoutProps> = ({
               </div>
               <h3 className="text-xl font-bold text-on-surface">Sow a Seed of Support</h3>
               <p className="text-xs text-on-surface-variant leading-relaxed font-body-md">
-                TCC Radio is free and purely listener-supported. Your seed donations finance satellite relays, studio equipment maintenance, and rural apostolic crusades.
+                Radio TCC is free and purely listener-supported. Your seed donations finance satellite relays, studio equipment maintenance, and rural apostolic crusades.
               </p>
             </div>
 

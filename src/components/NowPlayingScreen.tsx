@@ -17,7 +17,7 @@ export const NowPlayingScreen: React.FC<NowPlayingScreenProps> = ({ onNavigate, 
 
   const handleShare = () => {
     navigator.clipboard.writeText(window.location.href);
-    onShowToast("TCC Radio link copied to clipboard! Share the Word.");
+    onShowToast("Radio TCC link copied to clipboard! Share the Word.");
   };
 
   const handleFavorite = () => {

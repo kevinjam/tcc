@@ -93,12 +93,12 @@ export const SCHEDULE: Show[] = [
   {
     id: "s3",
     title: "Gospel Hour",
-    host: "Pastor John",
+    host: "Prophet Israel",
     hostAvatar: IMAGES.hostDefault,
     timeStart: "10:00 AM",
     timeEnd: "12:00 PM",
     dayOfWeek: "Monday to Saturday",
-    description: "Powerful sermons, prophetic insights, and inspirational traditional and contemporary gospel music with Pastor John.",
+    description: "Powerful sermons, prophetic insights, and inspirational traditional and contemporary gospel music with Prophet Israel.",
     isLiveNow: true
   },
   {
@@ -157,7 +157,7 @@ export const PODCASTS: PodcastEpisode[] = [
   {
     id: "p1",
     title: "Walking in Divine Authority",
-    speaker: "Pastor John",
+    speaker: "Prophet Israel",
     date: "June 12, 2026",
     duration: "45:30",
     description: "Discover the deep theological power granted to believers to live victoriously over fears, struggles, and daily obstacles through focused spiritual discipline.",

@@ -119,10 +119,10 @@ export const Layout: React.FC<LayoutProps> = ({
       <aside className="w-[280px] h-full fixed left-0 top-0 bg-surface-container-low/95 backdrop-blur-xl border-r border-white/5 flex flex-col p-6 gap-y-4 z-40 hidden md:flex">
         {/* Logo and Brand Title Header */}
         <div className="flex items-center gap-3 mb-6 select-none">
-          <div className="w-12 h-12 rounded-xl overflow-hidden bg-primary/20 flex items-center justify-center border border-primary/20">
+          <div className="w-12 h-12 rounded-xl overflow-hidden bg-black flex items-center justify-center border border-primary/20">
             <img
               alt="TCC Logo"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain p-0.5"
               src={IMAGES.logo}
             />
           </div>
@@ -228,8 +228,8 @@ export const Layout: React.FC<LayoutProps> = ({
         <header className="md:hidden sticky top-0 z-30 bg-surface/90 backdrop-blur-xl border-b border-white/5 pt-safe select-none">
           <div className="flex justify-between items-center h-14 px-4">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl overflow-hidden bg-primary/20 flex-shrink-0 border border-primary/20">
-                <img alt="TCC Logo" className="w-full h-full object-cover" src={IMAGES.logo} />
+              <div className="w-9 h-9 rounded-xl overflow-hidden bg-black flex-shrink-0 border border-primary/20">
+                <img alt="TCC Logo" className="w-full h-full object-contain p-0.5" src={IMAGES.logo} />
               </div>
               <div className="min-w-0">
                 <h1 className="text-base font-bold text-primary leading-tight truncate">Radio TCC</h1>
@@ -349,8 +349,8 @@ export const Layout: React.FC<LayoutProps> = ({
         </div>
 
         <div className="flex items-center gap-3 px-4 h-[var(--mobile-player-height)]">
-          <div className="w-11 h-11 rounded-xl overflow-hidden glass border border-white/5 flex-shrink-0">
-            <img alt="Now playing" className="w-full h-full object-cover" src={activePlayback.coverUrl} />
+          <div className="w-11 h-11 rounded-xl overflow-hidden glass border border-white/5 flex-shrink-0 bg-black">
+            <img alt="Now playing" className="w-full h-full object-contain p-0.5" src={activePlayback.coverUrl} />
           </div>
 
           <div className="flex-1 min-w-0">
@@ -377,10 +377,10 @@ export const Layout: React.FC<LayoutProps> = ({
         
         {/* Track thumbnail and descriptors */}
         <div className="flex items-center gap-3.5 w-1/4 min-w-[200px]">
-          <div className="w-12 h-12 rounded-xl overflow-hidden glass border border-white/5 bg-surface-container flex-shrink-0">
+          <div className="w-12 h-12 rounded-xl overflow-hidden glass border border-white/5 bg-black flex-shrink-0">
             <img
               alt="Live Artwork"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain p-0.5"
               src={activePlayback.coverUrl}
             />
           </div>

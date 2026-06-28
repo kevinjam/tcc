@@ -34,10 +34,10 @@ export const NowPlayingScreen: React.FC<NowPlayingScreenProps> = ({ onNavigate, 
           <div className="relative flex-shrink-0">
             <div className="absolute -inset-4 md:-inset-6 bg-primary/20 rounded-full blur-3xl opacity-40 group-hover:opacity-75 transition-opacity duration-700"></div>
             
-            <div className="w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-full border-4 border-primary/30 p-2 md:p-2.5 relative overflow-hidden flex items-center justify-center glow-purple">
+            <div className="w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-full border-4 border-primary/30 p-2 md:p-2.5 relative overflow-hidden flex items-center justify-center glow-purple bg-black">
               <img
                 alt="TCC Menorah Core"
-                className={`w-full h-full object-cover rounded-full transition-transform duration-10000 ease-linear ${isPlaying ? 'rotate-360' : ''}`}
+                className={`w-full h-full object-contain rounded-full transition-transform duration-10000 ease-linear ${isPlaying ? 'rotate-360' : ''}`}
                 style={{
                   animation: isPlaying ? 'spin 20s linear infinite' : 'none'
                 }}
@@ -108,10 +108,10 @@ export const NowPlayingScreen: React.FC<NowPlayingScreenProps> = ({ onNavigate, 
         <section className="glass rounded-2xl md:rounded-3xl p-4 md:p-6 flex flex-col sm:flex-row items-center gap-4 md:gap-6 group relative overflow-hidden transition-all duration-300 hover:border-white/10">
           <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
           
-          <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-xl flex-shrink-0 bg-surface-container relative">
+          <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-xl flex-shrink-0 bg-black relative">
             <img
               alt="Track Cover"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain p-1"
               src={activePlayback.coverUrl}
             />
           </div>

@@ -1,10 +1,10 @@
 import { Track, Show, PodcastEpisode } from "./types";
 
-// Hotlinked URLs from mockup for matching design perfectly
+// Local TCC branding assets
 export const IMAGES = {
-  logo: "https://lh3.googleusercontent.com/aida-public/AB6AXuCQ4D3d1iRBsELpI_reiN5BUD3aqK9DIObOEtDCD7kBw_h4devOpdhRVhY7K3gtJg0jJTe2FL5HpvmnfdxWLe5xNU-qddrrS-OyEQo3EUC8nWavWriA7w-WMveTeiEqYj4AY4WEL7hpQreHE2Y0nil20ybo21RqGDqyOu9jFl-PSxv_-5kTzJIdK4pjJQU-eZ-XtruIKobJIuN-jeDR2qS0x7W41iWZVOSFqQkQb-hpBE75gMEalNqeTjzcWcJGihQTaiP15QePDRg",
-  stationArt: "https://lh3.googleusercontent.com/aida-public/AB6AXuBcX-Er6iMUr0N1D5xSpYn-L8-yRB9p27Hq5PuRvo0BdIB_QhuQ9-aqcWEnVfQpKW_7SB1E8o2IjDlmkTfSfS5ryxSbX9OoGaJo4XNkbkAO0gyZKZnnNsX3-SCIAZo3JBVyS4L_jUSsTMcFE1QrKfUidi7IcTaDt6y9GU0ddAkJAx5nkPJiv3wNffFTcMD6gae0rQXoP7NES6PrqCJAHGlOQRqGcIhMJNSLKTlDRq8omQszJLijb66qkE_KXxuef-5qOqA6dGsiDyA",
-  albumDefault: "https://lh3.googleusercontent.com/aida-public/AB6AXuDWjezNYmQfo67RfI_SQrdxW3x5ZL4Y6RnShq7VvfzUG8AAG_C6Tww2dz7eQSlOAeG8kT-GUYtoQgkqmKE6t2_rqk1tuuuanwdlcfdodbOqp8yglAgIzu0qlQFGONF5xgoFcMpZxWl23JJGyphTbidvpXrFVyDKQOC0SBm-NLfUpL-hwe-H57ZGF9QHPetxHIa50u1dszxYWr0qcj4-OUNU4yciICOnJ72GFfRmQbuqPbpo6ncFd_S1WqchGVCmjmsR4tma9gQ0rpQ",
+  logo: "/tcc-logo.png",
+  stationArt: "/tcc-logo.png",
+  albumDefault: "/tcc-logo.png",
   hostDefault: "https://lh3.googleusercontent.com/aida-public/AB6AXuDML4mcUjRTYzV1eArkHre2olJF6bF68y8TCxePXd5nbVgLdgcwLkAyVL7FbpaK3Fza5iw_A0US1ls6YW-RIxMrJcU-5rmS1labGGI9AzHzzGwsxW-RZJpYsechIwsFLIZNM79llHjUQZ46FdNKH8T9m2v_ovIQ9lEyydJ_MM-NPtNMlzORYw3BjMdp0t11vjaJG0cxm2Iyop_xrywfEmz4rsievtCYtR3ahn-uWaZ3uKP-GoTyWtUCZNoOp6oJliAiCWWX5TN7MNM",
   footerDefault: "https://lh3.googleusercontent.com/aida-public/AB6AXuCR5riiSahHZHQz3v2F-Z0nIduF-K8kf3Q02jxG0bRLUCwUo0PzMfM8ZJHxW5sKtMcjsyw7-qkzSCpN7VPEeTBt5oK7O37Kk6KcmJa68E1nJT8O0743laWHA1QJQZZcV0Fpyz0pmY-nZGhA2azt9j-TrREnNisiLoFacXpr9N7ok_E28urOs29P7DTr5Rqv70Mb8e0-6VXzHQVSMCTs7Qo9TGg52B-MRJJTyCGc9AYS8M3Zjds6TiGeQq2-MFWK0rLCTeaBM8KHXRE"
 };

@@ -39,9 +39,9 @@ function RootApp() {
       case "shows":
         return <ShowsScreen onShowToast={showToast} />;
       case "podcasts":
-        return <PodcastsScreen onShowToast={showToast} />;
+        return <PodcastsScreen />;
       case "playlist":
-        return <PlaylistScreen onShowToast={showToast} />;
+        return <PlaylistScreen />;
       case "about":
         return <AboutScreen />;
       case "contact":

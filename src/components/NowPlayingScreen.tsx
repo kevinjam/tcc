@@ -1,7 +1,7 @@
 import React from "react";
 import { useAudio } from "../AudioContext";
-import { RECENTLY_PLAYED, BROADCAST_DETAILS, SCHEDULE } from "../data";
-import { MapPin, Phone, Mail, Globe, Play, Music, Radio, Sparkles, Heart, Share2, PlayCircle, MoreVertical, Sliders, CalendarRange } from "lucide-react";
+import { BROADCAST_DETAILS, SCHEDULE, IMAGES } from "../data";
+import { MapPin, Phone, Mail, Globe, Play, Music, Radio, Sparkles, Heart, Share2, Sliders, CalendarRange } from "lucide-react";
 import { motion } from "motion/react";
 
 interface NowPlayingScreenProps {
@@ -172,103 +172,36 @@ export const NowPlayingScreen: React.FC<NowPlayingScreenProps> = ({ onNavigate, 
           </div>
         </section>
 
-        {/* Recently Played & Station Info Split Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          
-          {/* Recently Played List */}
-          <div className="glass rounded-3xl p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex justify-between items-center mb-6">
-                <h3 className="text-lg font-bold text-on-surface flex items-center gap-2">
-                  <PlayCircle className="w-5 h-5 text-primary" />
-                  Recently Played
-                </h3>
-                <button
-                  onClick={() => onNavigate("playlist")}
-                  className="text-xs text-primary font-semibold uppercase tracking-wider hover:underline"
-                >
-                  View Playlist
-                </button>
-              </div>
-
-              <div className="space-y-4">
-                {RECENTLY_PLAYED.slice(0, 3).map((track) => (
-                  <div
-                    key={track.id}
-                    onClick={() => {
-                      if (track.audioUrl) {
-                        onShowToast(`Playing simulation for ${track.title}`);
-                      } else {
-                        onShowToast(`Requested song history replay: "${track.title}"`);
-                      }
-                    }}
-                    className="flex items-center gap-3.5 group cursor-pointer hover:bg-white/5 p-2 rounded-xl transition-all duration-200"
-                  >
-                    <div className="w-11 h-11 glass rounded-lg flex items-center justify-center group-hover:bg-primary/20 transition-all overflow-hidden bg-surface-container relative">
-                      <Music className="w-5 h-5 text-primary group-hover:scale-110 transition-transform" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-on-surface truncate group-hover:text-primary transition-colors">
-                        {track.title}
-                      </p>
-                      <p className="text-xs text-on-surface-variant truncate">
-                        {track.artist}
-                      </p>
-                    </div>
-                    <div className="text-xs text-text-muted flex items-center gap-1.5 flex-shrink-0">
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary/40"></span>
-                      {track.playedAt}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-6 border-t border-white/5 mt-6 text-center">
-              <p className="text-xs text-text-muted">
-                Have a favorite song you want to hear?
-              </p>
-              <button
-                onClick={() => onNavigate("playlist")}
-                className="mt-2 text-xs text-primary font-bold hover:underline"
-              >
-                Send Request Now &rarr;
-              </button>
-            </div>
+        {/* Station Info */}
+        <div className="glass rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 className="text-lg font-bold text-on-surface mb-3 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-primary" />
+              Station Info
+            </h3>
+            <p className="text-sm text-on-surface-variant leading-relaxed font-body-md mb-6">
+              Radio TCC is an apostolic Christian radio station preaching the unaltered Gospel of Jesus Christ 24/7. We reach hearts worldwide with sound Holy Spirit teachings, heart-warming worship, intercessory prayers, and holy inspiration for your daily walk of faith.
+            </p>
           </div>
 
-          {/* Station Info Description Board */}
-          <div className="glass rounded-3xl p-6 flex flex-col justify-between">
-            <div>
-              <h3 className="text-lg font-bold text-on-surface mb-3 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-primary" />
-                Station Info
-              </h3>
-              <p className="text-sm text-on-surface-variant leading-relaxed font-body-md mb-6">
-                Radio TCC is an apostolic Christian radio station preaching the unaltered Gospel of Jesus Christ 24/7. We reach hearts worldwide with sound Holy Spirit teachings, heart-warming worship, intercessory prayers, and holy inspiration for your daily walk of faith.
-              </p>
+          <div className="space-y-2.5 pt-4 border-t border-white/5">
+            <div className="flex items-center gap-2.5 text-xs text-on-surface-variant hover:text-primary transition-colors cursor-pointer">
+              <Phone className="w-4 h-4 text-primary" />
+              <span>{BROADCAST_DETAILS.phone}</span>
             </div>
-
-            <div className="space-y-2.5 pt-4 border-t border-white/5">
-              <div className="flex items-center gap-2.5 text-xs text-on-surface-variant hover:text-primary transition-colors cursor-pointer">
-                <Phone className="w-4 h-4 text-primary" />
-                <span>{BROADCAST_DETAILS.phone}</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs text-on-surface-variant hover:text-primary transition-colors cursor-pointer">
-                <Mail className="w-4 h-4 text-primary" />
-                <span>{BROADCAST_DETAILS.email}</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs text-on-surface-variant hover:text-primary transition-colors cursor-pointer">
-                <Globe className="w-4 h-4 text-primary" />
-                <span>{BROADCAST_DETAILS.website}</span>
-              </div>
-              <div className="flex items-start gap-2.5 text-xs text-on-surface-variant">
-                <MapPin className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                <span>{BROADCAST_DETAILS.location}</span>
-              </div>
+            <div className="flex items-center gap-2.5 text-xs text-on-surface-variant hover:text-primary transition-colors cursor-pointer">
+              <Mail className="w-4 h-4 text-primary" />
+              <span>{BROADCAST_DETAILS.email}</span>
+            </div>
+            <div className="flex items-center gap-2.5 text-xs text-on-surface-variant hover:text-primary transition-colors cursor-pointer">
+              <Globe className="w-4 h-4 text-primary" />
+              <span>{BROADCAST_DETAILS.website}</span>
+            </div>
+            <div className="flex items-start gap-2.5 text-xs text-on-surface-variant">
+              <MapPin className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+              <span>{BROADCAST_DETAILS.location}</span>
             </div>
           </div>
-
         </div>
       </div>
 
@@ -290,23 +223,20 @@ export const NowPlayingScreen: React.FC<NowPlayingScreenProps> = ({ onNavigate, 
             </p>
             
             <div className="flex flex-col items-center text-center">
-              <div className="w-28 h-28 rounded-full border-2 border-primary/20 p-1 relative mb-4">
+              <div className="w-28 h-28 rounded-2xl border-2 border-primary/20 overflow-hidden relative mb-4 bg-black">
                 <img
-                  alt="Host Avatar"
-                  className="w-full h-full object-cover rounded-full"
-                  src={curShow.hostAvatar}
+                  alt={curShow.title}
+                  className="w-full h-full object-cover"
+                  src={curShow.coverUrl || IMAGES.logo}
                 />
               </div>
               
               <h3 className="text-xl font-bold text-on-surface mb-1">
                 {curShow.title}
               </h3>
-              <p className="text-sm text-on-surface-variant mb-3">
-                {curShow.host}
-              </p>
               
               <span className="text-xs text-primary font-semibold bg-primary/10 px-3.5 py-1 rounded-full border border-primary/20 mt-1">
-                {curShow.timeStart} - {curShow.timeEnd}
+                {curShow.dayOfWeek}
               </span>
               
               <p className="text-xs text-text-muted mt-4 leading-relaxed max-w-xs">
@@ -331,17 +261,17 @@ export const NowPlayingScreen: React.FC<NowPlayingScreenProps> = ({ onNavigate, 
           </p>
 
           <div className="space-y-5">
-            {SCHEDULE.slice(3, 6).map((show) => (
+            {SCHEDULE.filter((s) => !s.isLiveNow).slice(0, 4).map((show) => (
               <div key={show.id} className="flex items-start gap-4">
-                <span className="text-xs font-bold text-primary whitespace-nowrap pt-0.5">
-                  {show.timeStart}
+                <span className="text-xs font-bold text-primary whitespace-nowrap pt-0.5 min-w-[4.5rem]">
+                  {show.dayOfWeek}
                 </span>
                 <div>
                   <h4 className="text-sm font-bold text-on-surface leading-snug">
                     {show.title}
                   </h4>
-                  <p className="text-xs text-on-surface-variant">
-                    {show.host}
+                  <p className="text-xs text-on-surface-variant line-clamp-2">
+                    {show.description}
                   </p>
                 </div>
               </div>

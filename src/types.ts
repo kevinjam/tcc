@@ -11,13 +11,31 @@ export interface Track {
 export interface Show {
   id: string;
   title: string;
-  host: string;
-  hostAvatar: string;
-  timeStart: string; // e.g. "10:00 AM"
-  timeEnd: string; // e.g. "12:00 PM"
-  dayOfWeek?: string; // e.g. "Monday"
+  host?: string;
+  hostAvatar?: string;
+  timeStart?: string;
+  timeEnd?: string;
+  dayOfWeek: string;
   description: string;
+  coverUrl?: string;
   isLiveNow?: boolean;
+}
+
+export interface Ministry {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  coverUrl: string;
+  emoji?: string;
+}
+
+export interface PlaylistSection {
+  id: string;
+  title: string;
+  description: string;
+  coverUrl: string;
+  emoji: string;
 }
 
 export interface PodcastEpisode {

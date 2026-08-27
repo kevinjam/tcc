@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { MINISTRY_FOUNDATIONS, MORE_PROGRAMMES, BROADCAST_DETAILS } from "../data";
+import { MINISTRY_FOUNDATIONS, MORE_PROGRAMMES, BROADCAST_DETAILS, getPhotosForTitle } from "../data";
 import { Heart, Radio, Globe } from "lucide-react";
+import { PhotoLightbox, ClickableCover } from "./PhotoLightbox";
 
 interface ShowsScreenProps {
   onShowToast: (message: string) => void;
@@ -8,6 +9,7 @@ interface ShowsScreenProps {
 
 export const ShowsScreen: React.FC<ShowsScreenProps> = ({ onShowToast }) => {
   const [likedMinistries, setLikedMinistries] = useState<Record<string, boolean>>({});
+  const [gallery, setGallery] = useState<{ title: string; photos: string[]; startIndex: number } | null>(null);
 
   const toggleLike = (id: string, title: string) => {
     const isLiked = !likedMinistries[id];
@@ -17,6 +19,10 @@ export const ShowsScreen: React.FC<ShowsScreenProps> = ({ onShowToast }) => {
         ? `Subscribed to ministry alerts for "${title}"!`
         : `Removed subscription for "${title}".`
     );
+  };
+
+  const openGallery = (title: string, photos: string[], startIndex = 0) => {
+    setGallery({ title, photos, startIndex });
   };
 
   return (
@@ -41,22 +47,24 @@ export const ShowsScreen: React.FC<ShowsScreenProps> = ({ onShowToast }) => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-6">
           {MINISTRY_FOUNDATIONS.map((min) => {
             const isSubscribed = likedMinistries[min.id];
+            const photos = getPhotosForTitle(min.title, min.coverUrl);
             return (
               <div
                 key={min.id}
                 className="glass rounded-2xl overflow-hidden flex flex-col hover:border-primary/20 transition-all duration-300"
               >
-                <div className="relative h-36 overflow-hidden">
-                  <img
-                    alt={min.title}
-                    className="w-full h-full object-cover"
-                    src={min.coverUrl}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-surface-container-high to-transparent" />
+                <ClickableCover
+                  title={min.title}
+                  coverUrl={min.coverUrl}
+                  photos={photos}
+                  className="h-36"
+                  onOpen={openGallery}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-t from-surface-container-high to-transparent pointer-events-none" />
                   {min.emoji && (
-                    <span className="absolute top-3 left-3 text-2xl">{min.emoji}</span>
+                    <span className="absolute top-3 left-3 text-2xl pointer-events-none">{min.emoji}</span>
                   )}
-                </div>
+                </ClickableCover>
 
                 <div className="p-5 flex flex-col flex-1 justify-between">
                   <div className="space-y-3">
@@ -95,31 +103,35 @@ export const ShowsScreen: React.FC<ShowsScreenProps> = ({ onShowToast }) => {
           More Radio TCC Programmes
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-          {MORE_PROGRAMMES.map((programme) => (
-            <div
-              key={programme.id}
-              className="glass rounded-2xl overflow-hidden flex gap-4 p-3 hover:bg-white/[0.02] transition-all group"
-            >
-              <div className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
-                <img
-                  alt={programme.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  src={programme.coverUrl}
+          {MORE_PROGRAMMES.map((programme) => {
+            const photos = getPhotosForTitle(programme.title, programme.coverUrl);
+            return (
+              <div
+                key={programme.id}
+                className="glass rounded-2xl overflow-hidden flex gap-4 p-3 hover:bg-white/[0.02] transition-all group"
+              >
+                <ClickableCover
+                  title={programme.title}
+                  coverUrl={programme.coverUrl}
+                  photos={photos}
+                  className="w-20 h-20 rounded-xl flex-shrink-0"
+                  imgClassName="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  onOpen={openGallery}
                 />
+                <div className="flex-1 min-w-0 py-0.5">
+                  <span className="text-[9px] uppercase font-bold tracking-wider text-primary">
+                    {programme.category}
+                  </span>
+                  <h4 className="text-sm font-bold text-on-surface mt-0.5 leading-snug">
+                    {programme.title}
+                  </h4>
+                  <p className="text-[11px] text-on-surface-variant leading-relaxed mt-1 line-clamp-2">
+                    {programme.description}
+                  </p>
+                </div>
               </div>
-              <div className="flex-1 min-w-0 py-0.5">
-                <span className="text-[9px] uppercase font-bold tracking-wider text-primary">
-                  {programme.category}
-                </span>
-                <h4 className="text-sm font-bold text-on-surface mt-0.5 leading-snug">
-                  {programme.title}
-                </h4>
-                <p className="text-[11px] text-on-surface-variant leading-relaxed mt-1 line-clamp-2">
-                  {programme.description}
-                </p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -149,6 +161,15 @@ export const ShowsScreen: React.FC<ShowsScreenProps> = ({ onShowToast }) => {
           Radio TCC — Feeding Hearts, Strengthening Faith, and Proclaiming the Gospel.
         </p>
       </div>
+
+      {gallery && (
+        <PhotoLightbox
+          title={gallery.title}
+          photos={gallery.photos}
+          startIndex={gallery.startIndex}
+          onClose={() => setGallery(null)}
+        />
+      )}
     </div>
   );
 };

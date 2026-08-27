@@ -18,7 +18,7 @@ export interface NavItem {
 }
 
 export const PRIMARY_NAV: NavItem[] = [
-  { id: "now_playing", label: "Live", icon: CirclePlay },
+  { id: "now_playing", label: "Online", icon: CirclePlay },
   { id: "schedule", label: "Schedule", icon: Calendar },
   { id: "shows", label: "Shows", icon: Mic },
   { id: "podcasts", label: "Podcasts", icon: Podcast }

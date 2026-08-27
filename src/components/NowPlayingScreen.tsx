@@ -1,8 +1,10 @@
 import React from "react";
 import { useAudio } from "../AudioContext";
-import { BROADCAST_DETAILS, SCHEDULE, IMAGES } from "../data";
+import { BROADCAST_DETAILS, SCHEDULE, IMAGES, getPhotosForTitle } from "../data";
 import { MapPin, Phone, Mail, Globe, Play, Music, Radio, Sparkles, Heart, Share2, Sliders, CalendarRange } from "lucide-react";
 import { motion } from "motion/react";
+import { useState } from "react";
+import { PhotoLightbox, ClickableCover } from "./PhotoLightbox";
 
 interface NowPlayingScreenProps {
   onNavigate: (tab: string) => void;
@@ -11,9 +13,15 @@ interface NowPlayingScreenProps {
 
 export const NowPlayingScreen: React.FC<NowPlayingScreenProps> = ({ onNavigate, onShowToast }) => {
   const { activePlayback, isPlaying, togglePlay, playLiveRadio } = useAudio();
+  const [gallery, setGallery] = useState<{ title: string; photos: string[]; startIndex: number } | null>(null);
 
   // Find dynamic Live show if available
-  const curShow = SCHEDULE.find(s => s.isLiveNow) || SCHEDULE[2];
+  const featuredShow = SCHEDULE.find((s) => s.title === "Main Service") || SCHEDULE[0];
+  const featuredPhotos = getPhotosForTitle(featuredShow.title, featuredShow.coverUrl);
+
+  const openGallery = (title: string, photos: string[], startIndex = 0) => {
+    setGallery({ title, photos, startIndex });
+  };
 
   const handleShare = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -25,6 +33,7 @@ export const NowPlayingScreen: React.FC<NowPlayingScreenProps> = ({ onNavigate, 
   };
 
   return (
+    <>
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-8">
       {/* Left Area - Hero & Track Info */}
       <div className="col-span-1 lg:col-span-8 space-y-5 md:space-y-8">
@@ -205,42 +214,35 @@ export const NowPlayingScreen: React.FC<NowPlayingScreenProps> = ({ onNavigate, 
         </div>
       </div>
 
-      {/* Right Column - On Air Info & Scheduling */}
+      {/* Right Column - Programme & Scheduling */}
       <div className="col-span-1 lg:col-span-4 space-y-8">
         
-        {/* On Air Now Detail card */}
+        {/* Featured programme */}
         <div className="glass rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between">
-          <div className="absolute top-4 right-4 z-10">
-            <span className="bg-status-danger text-white font-bold text-[9px] px-2 py-0.5 rounded flex items-center gap-1 uppercase pulse-live">
-              <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
-              Live Now
-            </span>
-          </div>
-
           <div>
             <p className="text-xs text-on-surface-variant font-bold uppercase tracking-widest mb-6">
-              On Air Now
+              Featured Programme
             </p>
             
             <div className="flex flex-col items-center text-center">
-              <div className="w-28 h-28 rounded-2xl border-2 border-primary/20 overflow-hidden relative mb-4 bg-black">
-                <img
-                  alt={curShow.title}
-                  className="w-full h-full object-cover"
-                  src={curShow.coverUrl || IMAGES.logo}
-                />
-              </div>
+              <ClickableCover
+                title={featuredShow.title}
+                coverUrl={featuredShow.coverUrl || IMAGES.logo}
+                photos={featuredPhotos}
+                className="w-28 h-28 rounded-2xl border-2 border-primary/20 overflow-hidden relative mb-4 bg-black"
+                onOpen={openGallery}
+              />
               
               <h3 className="text-xl font-bold text-on-surface mb-1">
-                {curShow.title}
+                {featuredShow.title}
               </h3>
               
               <span className="text-xs text-primary font-semibold bg-primary/10 px-3.5 py-1 rounded-full border border-primary/20 mt-1">
-                {curShow.dayOfWeek}
+                {featuredShow.dayOfWeek}
               </span>
               
               <p className="text-xs text-text-muted mt-4 leading-relaxed max-w-xs">
-                {curShow.description}
+                {featuredShow.description}
               </p>
             </div>
           </div>
@@ -261,7 +263,7 @@ export const NowPlayingScreen: React.FC<NowPlayingScreenProps> = ({ onNavigate, 
           </p>
 
           <div className="space-y-5">
-            {SCHEDULE.filter((s) => !s.isLiveNow).slice(0, 4).map((show) => (
+            {SCHEDULE.filter((s) => s.id !== featuredShow.id).slice(0, 4).map((show) => (
               <div key={show.id} className="flex items-start gap-4">
                 <span className="text-xs font-bold text-primary whitespace-nowrap pt-0.5 min-w-[4.5rem]">
                   {show.dayOfWeek}
@@ -289,5 +291,15 @@ export const NowPlayingScreen: React.FC<NowPlayingScreenProps> = ({ onNavigate, 
 
       </div>
     </div>
+
+      {gallery && (
+        <PhotoLightbox
+          title={gallery.title}
+          photos={gallery.photos}
+          startIndex={gallery.startIndex}
+          onClose={() => setGallery(null)}
+        />
+      )}
+    </>
   );
 };

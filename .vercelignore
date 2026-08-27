@@ -1,0 +1,8 @@
+findtheattached
+RADIO PICTURES
+node_modules
+.git
+dist
+*.log
+.env*
+!.env.example

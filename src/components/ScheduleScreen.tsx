@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { SCHEDULE, SCHEDULE_DAYS } from "../data";
+import { SCHEDULE, SCHEDULE_DAYS, getPhotosForTitle } from "../data";
 import { Calendar, Share2, Filter } from "lucide-react";
+import { PhotoLightbox, ClickableCover } from "./PhotoLightbox";
 
 interface ScheduleScreenProps {
   onShowToast: (message: string) => void;
@@ -8,6 +9,7 @@ interface ScheduleScreenProps {
 
 export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({ onShowToast }) => {
   const [selectedDay, setSelectedDay] = useState<string>("All Days");
+  const [gallery, setGallery] = useState<{ title: string; photos: string[]; startIndex: number } | null>(null);
 
   const filteredSchedule =
     selectedDay === "All Days"
@@ -17,6 +19,10 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({ onShowToast }) =
   const handleShare = (title: string) => {
     navigator.clipboard.writeText(`${window.location.origin}?show=${encodeURIComponent(title)}`);
     onShowToast(`Copied link for "${title}" to clipboard!`);
+  };
+
+  const openGallery = (title: string, photos: string[], startIndex = 0) => {
+    setGallery({ title, photos, startIndex });
   };
 
   return (
@@ -50,66 +56,63 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({ onShowToast }) =
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-        {filteredSchedule.map((show) => (
-          <div
-            key={show.id}
-            className={`glass rounded-2xl overflow-hidden relative transition-all duration-300 hover:border-primary/20 hover:bg-white/[0.03] group flex flex-col ${
-              show.isLiveNow ? "border border-status-live/30 ring-1 ring-status-live/10" : ""
-            }`}
-          >
-            {show.coverUrl && (
-              <div className="relative h-40 md:h-44 overflow-hidden">
-                <img
-                  alt={show.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  src={show.coverUrl}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-surface-container-high via-surface-container-high/40 to-transparent" />
-                {show.isLiveNow && (
-                  <div className="absolute top-3 right-3 flex items-center gap-1.5 bg-status-live/90 text-black text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                    <span className="w-1.5 h-1.5 bg-black rounded-full pulse-live" />
-                    On Air Now
+        {filteredSchedule.map((show) => {
+          const photos = getPhotosForTitle(show.title, show.coverUrl);
+          return (
+            <div
+              key={show.id}
+              className="glass rounded-2xl overflow-hidden relative transition-all duration-300 hover:border-primary/20 hover:bg-white/[0.03] group flex flex-col"
+            >
+              {show.coverUrl && (
+                <ClickableCover
+                  title={show.title}
+                  coverUrl={show.coverUrl}
+                  photos={photos}
+                  className="h-40 md:h-44"
+                  imgClassName="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onOpen={openGallery}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-t from-surface-container-high via-surface-container-high/40 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-3 left-4 pointer-events-none">
+                    <span className="text-[10px] text-primary font-bold uppercase tracking-wider bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-md">
+                      {show.dayOfWeek}
+                    </span>
                   </div>
-                )}
-                <div className="absolute bottom-3 left-4">
-                  <span className="text-[10px] text-primary font-bold uppercase tracking-wider bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-md">
-                    {show.dayOfWeek}
-                  </span>
+                </ClickableCover>
+              )}
+
+              <div className="p-5 md:p-6 flex flex-col flex-1 justify-between">
+                <div className="space-y-2">
+                  <h3 className="text-lg md:text-xl font-bold text-on-surface group-hover:text-primary transition-colors">
+                    {show.title}
+                  </h3>
+                  <p className="text-sm text-on-surface-variant leading-relaxed">
+                    {show.description}
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between border-t border-white/5 pt-4 mt-5">
+                  <button
+                    onClick={() => onShowToast(`Reminder set for ${show.title} on ${show.dayOfWeek}!`)}
+                    className="text-xs text-primary font-bold hover:underline flex items-center gap-1 touch-target"
+                  >
+                    <Calendar className="w-3.5 h-3.5" />
+                    Set Reminder
+                  </button>
+
+                  <button
+                    onClick={() => handleShare(show.title)}
+                    className="p-2 rounded-lg hover:bg-white/5 text-on-surface-variant hover:text-primary text-xs flex items-center gap-1 transition-all touch-target"
+                    title="Share this programme"
+                  >
+                    <Share2 className="w-3.5 h-3.5" />
+                    <span>Share</span>
+                  </button>
                 </div>
               </div>
-            )}
-
-            <div className="p-5 md:p-6 flex flex-col flex-1 justify-between">
-              <div className="space-y-2">
-                <h3 className="text-lg md:text-xl font-bold text-on-surface group-hover:text-primary transition-colors">
-                  {show.title}
-                </h3>
-                <p className="text-sm text-on-surface-variant leading-relaxed">
-                  {show.description}
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between border-t border-white/5 pt-4 mt-5">
-                <button
-                  onClick={() => onShowToast(`Reminder set for ${show.title} on ${show.dayOfWeek}!`)}
-                  className="text-xs text-primary font-bold hover:underline flex items-center gap-1 touch-target"
-                >
-                  <Calendar className="w-3.5 h-3.5" />
-                  Set Reminder
-                </button>
-
-                <button
-                  onClick={() => handleShare(show.title)}
-                  className="p-2 rounded-lg hover:bg-white/5 text-on-surface-variant hover:text-primary text-xs flex items-center gap-1 transition-all touch-target"
-                  title="Share this programme"
-                >
-                  <Share2 className="w-3.5 h-3.5" />
-                  <span>Share</span>
-                </button>
-              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {filteredSchedule.length === 0 && (
@@ -124,6 +127,15 @@ export const ScheduleScreen: React.FC<ScheduleScreenProps> = ({ onShowToast }) =
           Tune in live at <strong className="text-primary">radio.tccug.org</strong> — Radio TCC, Voice of the Gospel.
         </p>
       </div>
+
+      {gallery && (
+        <PhotoLightbox
+          title={gallery.title}
+          photos={gallery.photos}
+          startIndex={gallery.startIndex}
+          onClose={() => setGallery(null)}
+        />
+      )}
     </div>
   );
 };

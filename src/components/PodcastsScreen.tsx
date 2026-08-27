@@ -1,11 +1,17 @@
-import React from "react";
-import { PODCAST_SECTIONS, BROADCAST_DETAILS } from "../data";
+import React, { useState } from "react";
+import { PODCAST_SECTIONS, BROADCAST_DETAILS, getPhotosForTitle } from "../data";
 import { Globe, Radio } from "lucide-react";
+import { PhotoLightbox, ClickableCover } from "./PhotoLightbox";
 
 export const PodcastsScreen: React.FC = () => {
+  const [gallery, setGallery] = useState<{ title: string; photos: string[]; startIndex: number } | null>(null);
+
+  const openGallery = (title: string, photos: string[], startIndex = 0) => {
+    setGallery({ title, photos, startIndex });
+  };
+
   return (
     <div className="space-y-8 md:space-y-10">
-      {/* Header */}
       <div className="border-b border-white/5 pb-6">
         <h2 className="text-2xl md:text-3xl font-bold text-primary tracking-tight font-headline-md">
           Radio TCC Podcasts
@@ -18,36 +24,39 @@ export const PodcastsScreen: React.FC = () => {
         </p>
       </div>
 
-      {/* Podcast sections */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-        {PODCAST_SECTIONS.map((section) => (
-          <div
-            key={section.id}
-            className="glass rounded-2xl overflow-hidden flex flex-col hover:border-primary/20 transition-all duration-300 group"
-          >
-            <div className="relative h-36 md:h-40 overflow-hidden">
-              <img
-                alt={section.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                src={section.coverUrl}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-surface-container-high via-surface-container-high/50 to-transparent" />
-              <span className="absolute top-3 left-3 text-2xl">{section.emoji}</span>
-            </div>
+        {PODCAST_SECTIONS.map((section) => {
+          const photos = getPhotosForTitle(section.title, section.coverUrl);
+          return (
+            <div
+              key={section.id}
+              className="glass rounded-2xl overflow-hidden flex flex-col hover:border-primary/20 transition-all duration-300 group"
+            >
+              <ClickableCover
+                title={section.title}
+                coverUrl={section.coverUrl}
+                photos={photos}
+                className="h-36 md:h-40"
+                imgClassName="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onOpen={openGallery}
+              >
+                <div className="absolute inset-0 bg-gradient-to-t from-surface-container-high via-surface-container-high/50 to-transparent pointer-events-none" />
+                <span className="absolute top-3 left-3 text-2xl pointer-events-none">{section.emoji}</span>
+              </ClickableCover>
 
-            <div className="p-5 md:p-6 flex-1">
-              <h3 className="text-lg font-bold text-on-surface group-hover:text-primary transition-colors">
-                {section.title}
-              </h3>
-              <p className="text-sm text-on-surface-variant leading-relaxed mt-2">
-                {section.description}
-              </p>
+              <div className="p-5 md:p-6 flex-1">
+                <h3 className="text-lg font-bold text-on-surface group-hover:text-primary transition-colors">
+                  {section.title}
+                </h3>
+                <p className="text-sm text-on-surface-variant leading-relaxed mt-2">
+                  {section.description}
+                </p>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
-      {/* Listen live CTA */}
       <div className="glass rounded-2xl p-6 md:p-8 border border-primary/10 bg-gradient-to-br from-surface-container-low to-transparent text-center space-y-4">
         <div className="w-12 h-12 rounded-full bg-primary/15 flex items-center justify-center mx-auto">
           <Radio className="w-6 h-6 text-primary" />
@@ -68,6 +77,15 @@ export const PodcastsScreen: React.FC = () => {
           Listen Live: {BROADCAST_DETAILS.listenLive}
         </a>
       </div>
+
+      {gallery && (
+        <PhotoLightbox
+          title={gallery.title}
+          photos={gallery.photos}
+          startIndex={gallery.startIndex}
+          onClose={() => setGallery(null)}
+        />
+      )}
     </div>
   );
 };

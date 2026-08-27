@@ -235,7 +235,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 <h1 className="text-base font-bold text-primary leading-tight truncate">Radio TCC</h1>
                 <div className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 bg-status-live rounded-full pulse-live flex-shrink-0" />
-                  <span className="text-[10px] font-bold text-status-live uppercase tracking-wider">Live</span>
+                  <span className="text-[10px] font-bold text-status-live uppercase tracking-wider">Online</span>
                 </div>
               </div>
             </div>
@@ -279,9 +279,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 glass px-3.5 py-1.5 rounded-full border border-white/5">
               <span className="w-2 h-2 bg-status-live rounded-full pulse-live"></span>
-              <span className="text-[10px] font-bold text-status-live uppercase tracking-wider">Live</span>
-              <span className="h-4 w-px bg-white/10"></span>
-              <span className="text-[10px] font-medium text-on-surface-variant uppercase tracking-wider">72 Listeners</span>
+              <span className="text-[10px] font-bold text-status-live uppercase tracking-wider">Online</span>
             </div>
           </div>
 

@@ -218,8 +218,10 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
           </div>
 
-          <p className="text-[9px] text-text-muted tracking-wide text-center">
-            &copy; 2026 Radio TCC Broadcaster.
+          <p className="text-[9px] text-text-muted tracking-wide text-center leading-snug">
+            Power by joshtech server
+            <br />
+            &copy; 2027 Radio TCC
           </p>
         </div>
       </aside>
@@ -332,6 +334,11 @@ export const Layout: React.FC<LayoutProps> = ({
         {/* Dynamic Inner screen view with padding container */}
         <div className="pt-4 md:pt-8 pb-4 px-4 md:px-8 max-w-[1440px] mx-auto z-10 block">
           {children}
+          <footer className="mt-10 md:mt-14 pb-2 md:pb-4 border-t border-white/5 pt-4 text-center">
+            <p className="text-[10px] sm:text-[11px] text-text-muted leading-relaxed tracking-wide">
+              Power by joshtech server · <span className="text-on-surface-variant/80">© 2027</span>
+            </p>
+          </footer>
         </div>
       </main>
 

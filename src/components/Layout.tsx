@@ -184,12 +184,15 @@ export const Layout: React.FC<LayoutProps> = ({
               >
                 <Instagram className="w-4 h-4" />
               </button>
-              <button
-                onClick={() => onShowToast("Navigating to Youtube sermon livestream channel...")}
+              <a
+                href={BROADCAST_DETAILS.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Trinity Christian Church on YouTube"
                 className="w-9 h-9 glass rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-white/10 transition-all cursor-pointer"
               >
                 <Youtube className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </div>
 

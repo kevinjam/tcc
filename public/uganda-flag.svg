@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Flag of Uganda">
+  <defs>
+    <clipPath id="ug-stripes">
+      <circle cx="100" cy="100" r="100" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#ug-stripes)">
+    <rect width="200" height="66.67" fill="#000000" />
+    <rect y="66.67" width="200" height="66.66" fill="#FCDC04" />
+    <rect y="133.33" width="200" height="66.67" fill="#D90000" />
+  </g>
+</svg>

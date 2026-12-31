@@ -2,9 +2,11 @@ import { Show, PodcastEpisode, Ministry, PlaylistSection } from "./types";
 
 // Local TCC branding assets
 export const IMAGES = {
-  logo: "/tcc-logo.png",
-  stationArt: "/tcc-logo.png",
-  albumDefault: "/tcc-logo.png",
+  logo: "/tcc-logo-transparent.png",
+  stationArt: "/tcc-logo-transparent.png",
+  albumDefault: "/tcc-logo-transparent.png",
+  ugandaFlag: "/uganda-flag.svg",
+  happyNewYearTitle: "/media/happy-new-year-title.png",
 };
 
 /** Photos from RADIO PICTURES, keyed by programme name */
@@ -121,6 +123,7 @@ export const BROADCAST_DETAILS = {
   phoneAlt: "0776 955 255",
   website: "tccug.org",
   listenLive: "radio.tccug.org",
+  youtube: "https://www.youtube.com/@trinity_christian_church",
   appStoreUrl: "https://play.google.com/store/apps/details?id=com.joshtech.tccug",
   tagline: "Trinity Christian Church – Reaching Lives, Transforming Communities Through Christ.",
   radioTagline: "Radio TCC — Voice of the Gospel.",

@@ -5,6 +5,7 @@ import { MapPin, Phone, Mail, Globe, Play, Music, Radio, Sparkles, Heart, Share2
 import { motion } from "motion/react";
 import { useState } from "react";
 import { PhotoLightbox, ClickableCover } from "./PhotoLightbox";
+import { FestiveHeroScene } from "./FestiveHeroScene";
 
 interface NowPlayingScreenProps {
   onNavigate: (tab: string) => void;
@@ -39,37 +40,16 @@ export const NowPlayingScreen: React.FC<NowPlayingScreenProps> = ({ onNavigate, 
       <div className="col-span-1 lg:col-span-8 space-y-5 md:space-y-8">
         
         {/* Hero Section */}
-        <section className="relative flex flex-col items-center gap-6 md:gap-10 py-4 md:py-6 group bg-gradient-to-br from-surface-container-high/10 to-transparent p-4 md:p-6 rounded-2xl md:rounded-3xl border border-white/5 backdrop-blur-sm">
-          <div className="relative flex-shrink-0">
-            <div className="absolute -inset-4 md:-inset-6 bg-primary/20 rounded-full blur-3xl opacity-40 group-hover:opacity-75 transition-opacity duration-700"></div>
-            
-            <div className="w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-full border-4 border-primary/30 p-2 md:p-2.5 relative overflow-hidden flex items-center justify-center glow-purple bg-black">
-              <img
-                alt="TCC Menorah Core"
-                className={`w-full h-full object-contain rounded-full transition-transform duration-10000 ease-linear ${isPlaying ? 'rotate-360' : ''}`}
-                style={{
-                  animation: isPlaying ? 'spin 20s linear infinite' : 'none'
-                }}
-                src={activePlayback.coverUrl}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-surface-deep/40 to-transparent rounded-full"></div>
-            </div>
-          </div>
+        <section className="ny-hero-panel relative flex flex-col items-center gap-4 md:gap-6 py-5 md:py-8 group p-4 md:p-6 rounded-2xl md:rounded-3xl border border-white/5 backdrop-blur-sm overflow-hidden">
+          <FestiveHeroScene isPlaying={isPlaying} />
 
-          <div className="flex-1 space-y-3 md:space-y-4 text-center z-10 w-full">
-            <div className="flex flex-wrap justify-center gap-2">
-              <span className="glass px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-primary flex items-center gap-1">
-                <Radio className="w-3.5 h-3.5 text-primary" />
-                Radio TCC
-              </span>
-              <span className="bg-status-live/15 text-status-live px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-status-live pulse-live"></span>
-                Voice of the Gospel
-              </span>
-            </div>
-
-            <div className="space-y-1.5 md:space-y-2">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary tracking-tight font-headline-md">
+          <div className="flex-1 space-y-2 md:space-y-3 text-center z-10 w-full -mt-1 md:-mt-2">
+            <div className="space-y-1 md:space-y-1.5">
+              <h2
+                className={`text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight font-headline-md ${
+                  activePlayback.isLive ? "ny-live-headline" : "text-primary"
+                }`}
+              >
                 {activePlayback.isLive ? "Radio TCC Live" : activePlayback.title}
               </h2>
               <p className="text-base md:text-lg text-on-surface-variant font-medium">
@@ -79,6 +59,17 @@ export const NowPlayingScreen: React.FC<NowPlayingScreenProps> = ({ onNavigate, 
                 <MapPin className="w-4 h-4 text-primary" />
                 Rubaga Road, Kampala
               </p>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-2 pt-1">
+              <span className="glass px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-primary flex items-center gap-1">
+                <Radio className="w-3.5 h-3.5 text-primary" />
+                Radio TCC
+              </span>
+              <span className="bg-status-live/15 text-status-live px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-status-live pulse-live"></span>
+                Voice of the Gospel
+              </span>
             </div>
 
             {/* Simulated Dynamic Waveform Visualizer */}

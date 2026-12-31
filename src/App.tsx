@@ -22,6 +22,7 @@ function RootApp() {
     setTimeout(() => {
       setToastMessage(null);
     }, 4500);
+  
   };
 
   const handleNavigate = (tab: string) => {
